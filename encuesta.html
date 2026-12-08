@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6d5efc">
-<title>PisoMatch | Convivencia</title>
+<meta name="theme-color" content="#EB344E">
+<title>Vesta | Convivencia</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { min-height: 100vh; background: #e9ebf5; color: #15152b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  .pagina { width: min(100%, 720px); min-height: 100vh; margin: 0 auto; padding: 24px 18px 40px; background: #f6f7fb; }
+  body { min-height: 100vh; background: #F4D9E2; color: #3A1220; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .pagina { width: min(100%, 720px); min-height: 100vh; margin: 0 auto; padding: 24px 18px 40px; background: #FFF6F9; }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-  .volver { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: #fff; color: #34344d; font-size: 23px; text-decoration: none; }
+  .volver { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 12px; background: #fff; color: #3A1220; font-size: 23px; text-decoration: none; }
   .marca { font-weight: 850; font-size: 18px; }
-  .marca span { color: #6d5efc; }
+  .marca span { color: #EB344E; }
   h1 { font-size: 25px; line-height: 1.2; margin-bottom: 7px; }
-  .intro { color: #72728c; font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
-  .perfil { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 12px 14px; margin-bottom: 18px; border-radius: 10px; background: #fff; color: #5b5b82; font-size: 12px; }
-  fieldset { border: 0; border-top: 1px solid #e4e4ef; padding: 17px 0; }
+  .intro { color: #7A4A54; font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
+  .perfil { display: flex; flex-wrap: wrap; gap: 7px 16px; padding: 12px 14px; margin-bottom: 18px; border-radius: 10px; background: #fff; color: #7A4A54; font-size: 12px; }
+  fieldset { border: 0; border-top: 1px solid #F4D9E2; padding: 17px 0; }
   legend { width: 100%; padding-bottom: 9px; font-size: 14px; line-height: 1.4; font-weight: 800; }
-  .opcion { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; margin-top: 7px; border: 1px solid #e5e5ef; border-radius: 10px; background: #fff; color: #4a4a62; font-size: 13px; line-height: 1.45; cursor: pointer; }
-  .opcion:has(input:checked) { border-color: #6d5efc; background: #f5f3ff; color: #292344; }
-  .opcion input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: #6d5efc; }
-  .autocompletar { width: 100%; padding: 11px 14px; margin-bottom: 8px; border: 1px solid #d9d5ff; border-radius: 10px; background: #f2f0ff; color: #5144c5; font-size: 13px; font-weight: 750; cursor: pointer; }
-  .continuar { width: 100%; padding: 15px; margin-top: 12px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #6d5efc, #ff5f8f); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .opcion { display: flex; gap: 10px; align-items: flex-start; padding: 11px 12px; margin-top: 7px; border: 1px solid #F4D9E2; border-radius: 10px; background: #fff; color: #3A1220; font-size: 13px; line-height: 1.45; cursor: pointer; }
+  .opcion:has(input:checked) { border-color: #EB344E; background: #FFD6E7; color: #3A1220; }
+  .opcion input { flex: 0 0 auto; width: 18px; height: 18px; margin: 0; accent-color: #EB344E; }
+  .autocompletar { width: 100%; padding: 11px 14px; margin-bottom: 8px; border: 1px solid #FFB3D1; border-radius: 10px; background: #FFD6E7; color: #7A4A54; font-size: 13px; font-weight: 750; cursor: pointer; }
+  .continuar { width: 100%; padding: 15px; margin-top: 12px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #EB344E, #F792AA); font-size: 15px; font-weight: 800; cursor: pointer; }
   @media (min-width: 720px) { .pagina { padding: 30px 32px 44px; } }
 </style>
 </head>
@@ -30,7 +30,7 @@
 <div class="pagina">
   <header>
     <a class="volver" href="main.html" aria-label="Volver a datos personales">‹</a>
-    <div class="marca">Piso<span>Match</span></div>
+    <div class="marca">Vesta</div>
   </header>
   <h1>Cuestionario de convivencia</h1>
   <p class="intro">Responde estas seis preguntas antes de ver los matches.</p>

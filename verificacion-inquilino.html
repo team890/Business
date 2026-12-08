@@ -3,39 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6d5efc">
-<title>PisoMatch | Verificación del inquilino</title>
+<meta name="theme-color" content="#EB344E">
+<title>Vesta | Verificación del inquilino</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { min-height: 100vh; background: #e9ebf5; color: #15152b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  .pagina { width: min(100%, 680px); min-height: 100vh; margin: 0 auto; padding: 24px 18px 40px; background: #f6f7fb; }
+  body { min-height: 100vh; background: #F4D9E2; color: #3A1220; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .pagina { width: min(100%, 680px); min-height: 100vh; margin: 0 auto; padding: 24px 18px 40px; background: #FFF6F9; }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
-  .volver { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #fff; color: #34344d; font-size: 23px; text-decoration: none; }
+  .volver { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: #fff; color: #3A1220; font-size: 23px; text-decoration: none; }
   .marca { font-size: 18px; font-weight: 850; }
-  .marca span { color: #6d5efc; }
+  .marca span { color: #EB344E; }
   h1 { margin-bottom: 7px; font-size: 24px; line-height: 1.25; }
-  .intro, .privacidad { color: #72728c; font-size: 13.5px; line-height: 1.5; }
+  .intro, .privacidad { color: #7A4A54; font-size: 13.5px; line-height: 1.5; }
   .intro { margin-bottom: 22px; }
-  .seccion { padding: 18px 0; border-top: 1px solid #e3e3ed; }
+  .seccion { padding: 18px 0; border-top: 1px solid #F4D9E2; }
   .seccion h2 { margin-bottom: 7px; font-size: 15px; }
-  .seccion p { margin-bottom: 12px; color: #72728c; font-size: 13px; line-height: 1.45; }
+  .seccion p { margin-bottom: 12px; color: #7A4A54; font-size: 13px; line-height: 1.45; }
   label.campo { display: block; margin: 12px 0 6px; font-size: 12px; font-weight: 750; }
-  input, select { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #e3e3ef; border-radius: 10px; background: #fff; color: #15152b; font: inherit; font-size: 15px; }
+  input, select { width: 100%; min-height: 46px; padding: 11px 12px; border: 1px solid #F4D9E2; border-radius: 10px; background: #fff; color: #3A1220; font: inherit; font-size: 15px; }
   input[type=file] { min-height: auto; font-size: 13px; }
   .metodos { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  .metodo { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e3e3ef; border-radius: 10px; background: #fff; font-size: 13px; cursor: pointer; }
-  .metodo input { width: 18px; min-height: 18px; height: 18px; accent-color: #6d5efc; }
+  .metodo { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #F4D9E2; border-radius: 10px; background: #fff; font-size: 13px; cursor: pointer; }
+  .metodo input { width: 18px; min-height: 18px; height: 18px; accent-color: #EB344E; }
   .oculto { display: none; }
-  .privacidad { margin: 10px 0 16px; padding: 12px; border-radius: 9px; background: #efeff8; font-size: 12px; }
-  .continuar { width: 100%; padding: 15px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #6d5efc, #ff5f8f); font-size: 15px; font-weight: 800; cursor: pointer; }
-  .boton-ejemplo { margin: 0 0 8px; padding: 11px 14px; border: 1px solid #d9d5ff; border-radius: 9px; background: #f2f0ff; color: #5144c5; font-size: 13px; font-weight: 750; cursor: pointer; }
-  .ayuda-ejemplo { margin: 0 0 12px; color: #72728c; font-size: 12px; line-height: 1.45; }
-  #mensaje { min-height: 20px; padding-top: 10px; color: #d92d20; font-size: 13px; }
+  .privacidad { margin: 10px 0 16px; padding: 12px; border-radius: 9px; background: #FFF6F9; font-size: 12px; }
+  .continuar { width: 100%; padding: 15px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #EB344E, #F792AA); font-size: 15px; font-weight: 800; cursor: pointer; }
+  .boton-ejemplo { margin: 0 0 8px; padding: 11px 14px; border: 1px solid #FFB3D1; border-radius: 9px; background: #FFD6E7; color: #7A4A54; font-size: 13px; font-weight: 750; cursor: pointer; }
+  .ayuda-ejemplo { margin: 0 0 12px; color: #7A4A54; font-size: 12px; line-height: 1.45; }
+  #mensaje { min-height: 20px; padding-top: 10px; color: #D31333; font-size: 13px; }
 </style>
 </head>
 <body>
 <main class="pagina">
-  <header><a class="volver" href="main.html" aria-label="Volver al inicio">‹</a><div class="marca">Piso<span>Match</span></div></header>
+  <header><a class="volver" href="main.html" aria-label="Volver al inicio">‹</a><div class="marca">Vesta</div></header>
   <h1>Verificación del inquilino</h1>
   <p class="intro">Completa la identidad y acredita que eres estudiante para continuar.</p>
   <form id="formVerificacion">

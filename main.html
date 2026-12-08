@@ -3,38 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#6d5efc">
-<title>PisoMatch | Datos personales</title>
+<meta name="theme-color" content="#EB344E">
+<title>Vesta | Datos personales</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #e9ebf5; color: #15152b; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  .pagina { width: min(100%, 430px); padding: 28px 24px; border-radius: 18px; background: #f9f9fc; box-shadow: 0 18px 48px -28px rgba(30,20,80,.45); }
-  .logo { width: 56px; height: 56px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 18px; background: linear-gradient(135deg, #6d5efc, #ff5f8f); font-size: 28px; }
+  body { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: #F4D9E2; color: #3A1220; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  .pagina { width: min(100%, 430px); padding: 28px 24px; border-radius: 18px; background: #FFF6F9; box-shadow: 0 18px 48px -28px rgba(30,20,80,.45); }
+  .logo { display: block; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 16px; object-fit: cover; box-shadow: 0 10px 24px -12px rgba(235,52,78,.55); }
   h1 { margin-bottom: 6px; font-size: 27px; line-height: 1.2; }
-  h1 span { color: #6d5efc; }
-  .intro { margin-bottom: 22px; color: #77778f; font-size: 14px; line-height: 1.5; }
+  h1 span { color: #EB344E; }
+  .intro { margin-bottom: 22px; color: #7A4A54; font-size: 14px; line-height: 1.5; }
   .campo { margin-bottom: 15px; }
-  .campo label, .avatar-titulo { display: block; margin-bottom: 7px; color: #5b5b82; font-size: 11px; font-weight: 800; text-transform: uppercase; }
-  .campo input { width: 100%; padding: 13px 14px; border: 1px solid #e3e3ef; border-radius: 11px; background: #fff; color: #15152b; font: inherit; font-size: 16px; }
-  .campo input:focus { border-color: #6d5efc; outline: 2px solid rgba(109,94,252,.15); }
+  .campo label, .avatar-titulo { display: block; margin-bottom: 7px; color: #7A4A54; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .campo input { width: 100%; padding: 13px 14px; border: 1px solid #F4D9E2; border-radius: 11px; background: #fff; color: #3A1220; font: inherit; font-size: 16px; }
+  .campo input:focus { border-color: #EB344E; outline: 2px solid rgba(109,94,252,.15); }
   .avatares { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px; }
-  .avatares button { width: 42px; height: 42px; border: 1px solid #e3e3ef; border-radius: 11px; background: #fff; font-size: 22px; cursor: pointer; }
-  .avatares button.sel { border-color: #6d5efc; background: #f2f0ff; }
+  .avatares button { width: 42px; height: 42px; border: 1px solid #F4D9E2; border-radius: 11px; background: #fff; font-size: 22px; cursor: pointer; }
+  .avatares button.sel { border-color: #EB344E; background: #FFD6E7; }
   .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 18px; border: 0; }
-  .roles legend { grid-column: 1 / -1; margin-bottom: 8px; color: #5b5b82; font-size: 11px; font-weight: 800; text-transform: uppercase; }
-  .rol-opcion { display: flex; align-items: center; gap: 9px; padding: 13px 12px; border: 1px solid #e3e3ef; border-radius: 11px; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .rol-opcion:has(input:checked) { border-color: #6d5efc; background: #f2f0ff; }
-  .rol-opcion input { width: 18px; height: 18px; accent-color: #6d5efc; }
+  .roles legend { grid-column: 1 / -1; margin-bottom: 8px; color: #7A4A54; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+  .rol-opcion { display: flex; align-items: center; gap: 9px; padding: 13px 12px; border: 1px solid #F4D9E2; border-radius: 11px; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .rol-opcion:has(input:checked) { border-color: #EB344E; background: #FFD6E7; }
+  .rol-opcion input { width: 18px; height: 18px; accent-color: #EB344E; }
   .botones-ejemplo { display: grid; gap: 8px; margin: 0 0 16px; }
-  .boton-ejemplo { padding: 11px 12px; border: 1px solid #d9d5ff; border-radius: 10px; background: #f2f0ff; color: #5144c5; font-size: 13px; font-weight: 750; cursor: pointer; }
-  .continuar { width: 100%; padding: 15px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #6d5efc, #ff5f8f); font-size: 15px; font-weight: 800; cursor: pointer; }
-  #mensaje { min-height: 20px; padding-top: 10px; color: #d92d20; font-size: 13px; }
+  .boton-ejemplo { padding: 11px 12px; border: 1px solid #FFB3D1; border-radius: 10px; background: #FFD6E7; color: #7A4A54; font-size: 13px; font-weight: 750; cursor: pointer; }
+  .continuar { width: 100%; padding: 15px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(90deg, #EB344E, #F792AA); font-size: 15px; font-weight: 800; cursor: pointer; }
+  #mensaje { min-height: 20px; padding-top: 10px; color: #D31333; font-size: 13px; }
 </style>
 </head>
 <body>
 <main class="pagina">
-  <div class="logo" aria-hidden="true">🏠</div>
-  <h1>Piso<span>Match</span></h1>
+  <img class="logo" src="assets/vesta-icon.png" alt="Vesta">
+  <h1>Vesta</h1>
   <p class="intro">Para empezar, completa tus datos personales.</p>
   <form id="formRegistro" novalidate>
     <div class="campo">
