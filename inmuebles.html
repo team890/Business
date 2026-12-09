@@ -110,6 +110,7 @@
             <div class="campo"><label for="ciudad">Ciudad</label><input id="ciudad" required maxlength="50"></div>
             <div class="campo"><label for="precio">Precio (€)</label><input id="precio" type="number" min="1" step="1" required></div>
             <div class="campo ancho"><label for="direccion">Dirección o zona</label><input id="direccion" required maxlength="120"></div>
+            <div class="campo"><label for="habitaciones">Habitaciones</label><input id="habitaciones" type="number" min="1" max="20" step="1" placeholder="Opcional"></div>
             <div class="campo ancho"><label for="descripcion">Descripción</label><textarea id="descripcion" maxlength="280"></textarea></div>
             <div class="campo ancho"><label for="etiquetas">Etiquetas (separadas por comas)</label><input id="etiquetas" maxlength="80" placeholder="Amueblado, Wifi, Balcón"></div>
             <div class="campo ancho"><label>Elige un icono</label><div class="iconos" id="iconos">
@@ -404,7 +405,8 @@
     var tags = document.getElementById('etiquetas').value.trim().split(',').map(function(tag){ return tag.trim(); }).filter(Boolean).slice(0,4);
     var nuevo = {
       id:'arr-'+Date.now(), titulo:titulo, tipo:tipo, operacion:operacion, ciudad:ciudad, direccion:direccion,
-      precio:Number(document.getElementById('precio').value), descripcion:descripcion, emoji:iconoSeleccionado,
+      precio:Number(document.getElementById('precio').value), habitaciones:document.getElementById('habitaciones').value ? Number(document.getElementById('habitaciones').value) : null,
+      descripcion:descripcion, emoji:iconoSeleccionado,
       grad:GRADS[Math.floor(Math.random() * GRADS.length)], barrio:direccion, desc:descripcion,
       tags:tags.length ? tags : ['Nuevo'], extra:'👤 Publicado por '+perfil.arrendatario.empresa,
       host:perfil.arrendatario.empresa, esMio:true

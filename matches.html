@@ -155,6 +155,22 @@
     border-radius: 9px; background: #fff; color: #3A1220; font-size: 14px;
   }
   .campo-filtro select:focus, .campo-filtro input:focus { outline: 2px solid rgba(235,52,78,.2); border-color: #EB344E; }
+  .fila-precio { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fila-precio strong { color: #EB344E; font-size: 12px; }
+  #filtroPrecio {
+    width: 100%; height: 24px; padding: 0; border: 0;
+    background: transparent; accent-color: #EB344E; cursor: pointer;
+  }
+  .fila-distancia { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  .campo-filtro-cerca { display: flex; flex-direction: column; gap: 6px; }
+  .campo-filtro-cerca > span { color: #7A4A54; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+  #btnCercaDeMi {
+    min-height: 44px; border: 1px solid #E8CAD2; border-radius: 9px;
+    background: #fff; color: #3A1220; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  #btnCercaDeMi[aria-pressed="true"] { border-color: #EB344E; background: #FFF0F4; color: #B0173A; }
+  #btnCercaDeMi:disabled { opacity: .6; cursor: wait; }
+  #estadoUbicacion { min-height: 14px; color: #7A4A54; font-size: 10px; line-height: 1.4; }
   .acciones-filtros { display: flex; gap: 9px; margin-top: 20px; }
   .acciones-filtros button {
     flex: 1; min-height: 44px; border-radius: 10px; font-size: 13px;
@@ -646,13 +662,25 @@
     </div>
     <p>Elige tus preferencias para acotar los resultados.</p>
     <div class="campos-filtros">
-      <label class="campo-filtro"><span>Ciudad</span><select id="filtroCiudad"><option value="">Todas las ciudades</option></select></label>
-      <label class="campo-filtro"><span>Tipo de vivienda</span><select id="filtroTipo"><option value="">Todos los tipos</option><option>Habitación</option><option>Piso completo</option><option>Residencia</option></select></label>
-      <label class="campo-filtro"><span>Precio máximo al mes (€)</span><input id="filtroPrecio" type="number" min="0" step="50" placeholder="Sin límite" inputmode="numeric"></label>
+      <label class="campo-filtro"><span>Zona, barrio o calle</span><input id="filtroZona" type="search" maxlength="80" placeholder="Ej.: Gràcia, Madrid o Lavapiés"></label>
+      <label class="campo-filtro">
+        <span class="fila-precio"><span>Precio máximo</span><strong id="valorPrecioMaximo">2000 €</strong></span>
+        <input id="filtroPrecio" type="range" min="0" max="2000" step="50" value="2000">
+      </label>
+      <div class="fila-distancia">
+        <div class="campo-filtro-cerca">
+          <span>Ubicación</span>
+          <button id="btnCercaDeMi" type="button" aria-pressed="false">◎ Cerca de mí</button>
+        </div>
+        <label class="campo-filtro"><span>Distancia máxima</span><select id="filtroDistancia"><option value="">Sin límite</option><option value="1">1 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option><option value="50">50 km</option></select></label>
+      </div>
+      <p id="estadoUbicacion" role="status" aria-live="polite"></p>
+      <label class="campo-filtro"><span>Tipo</span><select id="filtroTipo"><option value="">Todos</option><option>Habitación</option><option>Piso completo</option><option>Residencia</option></select></label>
+      <label class="campo-filtro"><span>Habitaciones mín.</span><select id="filtroHabitaciones"><option value="">Cualquiera</option><option value="1">1 o más</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="4">4 o más</option></select></label>
     </div>
     <div class="acciones-filtros">
       <button id="btnLimpiarFiltros" type="button">Limpiar</button>
-      <button id="btnAplicarFiltros" type="button">Aplicar filtros</button>
+      <button id="btnAplicarFiltros" type="button">Ver resultados</button>
     </div>
   </section>
 </div>
@@ -735,17 +763,17 @@
     { id:'e1', tipo:'Habitación', emoji:'🌿', grad:['#a8edea','#fed6e3'],
       titulo:'Habitación con balcón en Lavapiés', precio:520, ciudad:'Madrid', barrio:'Lavapiés',
       desc:'Piso luminoso con dos compañeras majísimas. Buscamos a alguien tranquilo y respetuoso.',
-      tags:['Amueblado','Wifi','Balcón'], extra:'👥 2 compañeras · 18 m² · Exterior',
+      habitaciones:3, tags:['Amueblado','Wifi','Balcón'], extra:'👥 2 compañeras · 18 m² · Exterior',
       host:'Lucía' },
     { id:'e2', tipo:'Piso completo', emoji:'🏡', grad:['#ffecd2','#fcb69f'],
       titulo:'Piso reformado en Malasaña', precio:1250, ciudad:'Madrid', barrio:'Malasaña',
       desc:'Buscamos 2 personas para completar el grupo y entrar juntas.',
-      tags:['Reformado','Lavadora','Ascensor'], extra:'👥 Grupo de 2 · 75 m²',
+      habitaciones:2, tags:['Reformado','Lavadora','Ascensor'], extra:'👥 Grupo de 2 · 75 m²',
       host:'Mario' },
     { id:'e3', tipo:'Habitación', emoji:'🌊', grad:['#a1c4fd','#c2e9fb'],
       titulo:'Habitación junto a la playa en Barceloneta', precio:600, ciudad:'Barcelona', barrio:'Barceloneta',
       desc:'Vivir a 2 minutos del mar. Piso de 3 habitaciones con ambiente internacional.',
-      tags:['Playa','Internacional','Wifi'], extra:'👥 2 compañeros · 14 m² · Vistas',
+      habitaciones:3, tags:['Playa','Internacional','Wifi'], extra:'👥 2 compañeros · 14 m² · Vistas',
       host:'Giulia' },
     { id:'e4', tipo:'Habitación', emoji:'🎨', grad:['#fbc2eb','#a6c1ee'],
       titulo:'Cuarto en piso de artistas en Gràcia', precio:480, ciudad:'Barcelona', barrio:'Gràcia',
@@ -760,7 +788,7 @@
     { id:'e6', tipo:'Piso completo', emoji:'🪴', grad:['#d4fc79','#96e6a1'],
       titulo:'Piso entero para 2 en Triana', precio:800, ciudad:'Sevilla', barrio:'Triana',
       desc:'Piso de dos habitaciones junto al río. Ideal para pareja o dos amigas.',
-      tags:['Patio','Río','2 hab.'], extra:'👥 0 compañeros · 65 m²',
+      habitaciones:2, tags:['Patio','Río','2 hab.'], extra:'👥 0 compañeros · 65 m²',
       host:'Carmen' },
     { id:'e7', tipo:'Habitación', emoji:'🎧', grad:['#c2e9fb','#a1c4fd'],
       titulo:'Habitación en piso tech de Abando', precio:450, ciudad:'Bilbao', barrio:'Abando',
@@ -801,7 +829,8 @@
   var cartasDOM = {};          // id -> nodo
   var animando = false;
   var filtrosPendientes = false;
-  var filtrosAplicados = { ciudad:'', tipo:'', precioMaximo:'' };
+  var filtrosAplicados = { zona:'', tipo:'', precioMaximo:'', distanciaMaxima:'', habitacionesMinimas:'', coordenadasOrigen:null };
+  var ubicacionUsuario = null;
   var vistosEnSesion = {};
   var mapa = null;
   var marcadoresMapa = {};
@@ -845,26 +874,82 @@
     return publicados.concat(EJEMPLOS).filter(function(item){ return !noDisponibles[item.id]; });
   }
 
+  function numeroHabitaciones(item){
+    var valor = item.habitaciones != null && item.habitaciones !== '' ? Number(item.habitaciones) : NaN;
+    if (Number.isFinite(valor) && valor > 0) return valor;
+    var etiquetas = Array.isArray(item.tags) ? item.tags.join(' ') : '';
+    var texto = [item.titulo, item.descripcion, item.desc, item.extra, item.direccion, item.barrio, etiquetas].join(' ');
+    var numero = texto.match(/(\d+)\s*(?:hab(?:itaciones?)?\.?|dormitorios?|cuartos?)/i);
+    if (numero) return Number(numero[1]);
+    var palabras = normalizarUbicacion(texto).match(/\b(una?|dos|tres|cuatro|cinco)\s+(?:habitaciones?|dormitorios?|cuartos?)\b/);
+    if (palabras){
+      var cantidades = { una:1, un:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5 };
+      return cantidades[palabras[1]] || null;
+    }
+    return item.tipo === 'Habitación' || item.tipo === 'Residencia' ? 1 : null;
+  }
+
+  function distanciaKilometros(origen, destino){
+    var radianes = Math.PI / 180;
+    var latitud = (destino[0] - origen.latitude) * radianes;
+    var longitud = (destino[1] - origen.longitude) * radianes;
+    var a = Math.sin(latitud / 2) * Math.sin(latitud / 2) +
+      Math.cos(origen.latitude * radianes) * Math.cos(destino[0] * radianes) *
+      Math.sin(longitud / 2) * Math.sin(longitud / 2);
+    return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
   function aplicarFiltros(items){
-    var ciudad = filtrosAplicados.ciudad.toLocaleLowerCase();
+    var zona = normalizarUbicacion(filtrosAplicados.zona);
+    var zonas = zona.split(',').map(function(parte){ return parte.trim(); }).filter(Boolean);
     var tipo = filtrosAplicados.tipo;
     var precioMaximo = filtrosAplicados.precioMaximo === '' ? null : Number(filtrosAplicados.precioMaximo);
+    var distanciaMaxima = filtrosAplicados.distanciaMaxima === '' ? null : Number(filtrosAplicados.distanciaMaxima);
+    var habitacionesMinimas = filtrosAplicados.habitacionesMinimas === '' ? null : Number(filtrosAplicados.habitacionesMinimas);
     return items.filter(function(item){
-      var coincideCiudad = !ciudad || String(item.ciudad || '').toLocaleLowerCase() === ciudad;
+      var textoUbicacion = normalizarUbicacion([item.titulo, item.ciudad, item.barrio, item.direccion].join(' '));
+      var coincideZona = !zonas.length || zonas.some(function(parte){ return textoUbicacion.indexOf(parte) !== -1; });
       var coincideTipo = !tipo || item.tipo === tipo || (tipo === 'Piso completo' && item.tipo === 'Piso');
       var coincidePrecio = precioMaximo === null || (Number.isFinite(precioMaximo) && Number(item.precio) <= precioMaximo);
-      return coincideCiudad && coincideTipo && coincidePrecio;
+      var coordenadas = distanciaMaxima === null ? null : coordenadasVivienda(item);
+      var coincideDistancia = distanciaMaxima === null || (
+        filtrosAplicados.coordenadasOrigen && coordenadas &&
+        distanciaKilometros(filtrosAplicados.coordenadasOrigen, coordenadas) <= distanciaMaxima
+      );
+      var habitaciones = habitacionesMinimas === null ? null : numeroHabitaciones(item);
+      var coincideHabitaciones = habitacionesMinimas === null || (habitaciones !== null && habitaciones >= habitacionesMinimas);
+      return coincideZona && coincideTipo && coincidePrecio && coincideDistancia && coincideHabitaciones;
     });
   }
 
   function sincronizarFormularioFiltros(){
-    $('#filtroCiudad').value = filtrosAplicados.ciudad;
+    $('#filtroZona').value = filtrosAplicados.zona;
     $('#filtroTipo').value = filtrosAplicados.tipo;
-    $('#filtroPrecio').value = filtrosAplicados.precioMaximo;
+    $('#filtroPrecio').value = filtrosAplicados.precioMaximo === '' ? $('#filtroPrecio').max : filtrosAplicados.precioMaximo;
+    $('#filtroDistancia').value = filtrosAplicados.distanciaMaxima;
+    $('#filtroHabitaciones').value = filtrosAplicados.habitacionesMinimas;
+    ubicacionUsuario = filtrosAplicados.coordenadasOrigen;
+    $('#btnCercaDeMi').setAttribute('aria-pressed', ubicacionUsuario ? 'true' : 'false');
+    $('#estadoUbicacion').textContent = ubicacionUsuario ? 'Distancia desde tu ubicación aproximada.' : '';
+    actualizarEtiquetaPrecio();
+  }
+
+  function actualizarEtiquetaPrecio(){
+    $('#valorPrecioMaximo').textContent = Number($('#filtroPrecio').value).toFixed(0)+' €';
+  }
+
+  function hayFiltrosActivos(){
+    return !!(filtrosAplicados.zona || filtrosAplicados.precioMaximo !== '' ||
+      filtrosAplicados.distanciaMaxima !== '' || filtrosAplicados.tipo ||
+      filtrosAplicados.habitacionesMinimas !== '');
   }
 
   function actualizarResumenFiltros(){
-    var cantidad = Number(!!filtrosAplicados.ciudad) + Number(!!filtrosAplicados.tipo) + Number(filtrosAplicados.precioMaximo !== '');
+    var cantidad = Number(!!filtrosAplicados.zona) +
+      Number(filtrosAplicados.precioMaximo !== '') +
+      Number(filtrosAplicados.distanciaMaxima !== '') +
+      Number(!!filtrosAplicados.tipo) +
+      Number(filtrosAplicados.habitacionesMinimas !== '');
     document.querySelectorAll('[data-contador-filtros]').forEach(function(contador){ contador.textContent = cantidad; });
     $('#estadoFiltros').textContent = cantidad ? cantidad+' '+(cantidad === 1 ? 'filtro activo' : 'filtros activos') : 'Sin filtros activos';
   }
@@ -875,7 +960,7 @@
     $('#modalFiltros').classList.add('visible');
     $('#modalFiltros').setAttribute('aria-hidden', 'false');
     document.querySelectorAll('[data-abrir-filtros]').forEach(function(boton){ boton.setAttribute('aria-expanded', 'true'); });
-    $('#filtroCiudad').focus();
+    $('#filtroZona').focus();
   }
 
   function cerrarModalFiltros(){
@@ -887,24 +972,53 @@
   }
 
   function limpiarFiltros(){
-    filtrosAplicados = { ciudad:'', tipo:'', precioMaximo:'' };
+    filtrosAplicados = { zona:'', tipo:'', precioMaximo:'', distanciaMaxima:'', habitacionesMinimas:'', coordenadasOrigen:null };
     sincronizarFormularioFiltros();
     actualizarResumenFiltros();
     actualizarFiltro();
   }
 
-  function cargarCiudadesFiltro(){
-    var ciudades = {};
+  function prepararFiltros(){
+    var precioMaximo = 2000;
     publicados.concat(EJEMPLOS).forEach(function(item){
-      if (item.ciudad) ciudades[item.ciudad] = true;
+      precioMaximo = Math.max(precioMaximo, Number(item.precio) || 0);
     });
-    var selector = $('#filtroCiudad');
-    Object.keys(ciudades).sort(function(a,b){ return a.localeCompare(b, 'es'); }).forEach(function(ciudad){
-      var opcion = document.createElement('option');
-      opcion.value = ciudad;
-      opcion.textContent = ciudad;
-      selector.appendChild(opcion);
-    });
+    $('#filtroPrecio').max = String(Math.ceil(precioMaximo / 50) * 50);
+    $('#filtroPrecio').value = $('#filtroPrecio').max;
+    actualizarEtiquetaPrecio();
+    actualizarResumenFiltros();
+  }
+
+  function seleccionarCercaDeMi(){
+    var boton = $('#btnCercaDeMi');
+    if (ubicacionUsuario){
+      ubicacionUsuario = null;
+      $('#filtroDistancia').value = '';
+      boton.setAttribute('aria-pressed', 'false');
+      $('#estadoUbicacion').textContent = 'Ubicación desactivada; distancia sin límite.';
+      return;
+    }
+    if (!navigator.geolocation){
+      toast('Este navegador no permite acceder a la ubicación.');
+      return;
+    }
+    boton.disabled = true;
+    $('#estadoUbicacion').textContent = 'Obteniendo tu ubicación...';
+    navigator.geolocation.getCurrentPosition(function(posicion){
+      ubicacionUsuario = { latitude:posicion.coords.latitude, longitude:posicion.coords.longitude };
+      boton.disabled = false;
+      boton.setAttribute('aria-pressed', 'true');
+      if (!$('#filtroDistancia').value) $('#filtroDistancia').value = '3';
+      $('#estadoUbicacion').textContent = 'Ubicación lista. Elige la distancia y aplica los filtros.';
+    }, function(error){
+      boton.disabled = false;
+      $('#filtroDistancia').value = '';
+      $('#estadoUbicacion').textContent = '';
+      if (error.code === 1) toast('No se concedió permiso para usar tu ubicación.');
+      else if (error.code === 2) toast('No se pudo determinar tu ubicación.');
+      else if (error.code === 3) toast('Se agotó el tiempo para obtener tu ubicación.');
+      else toast('No se pudo obtener tu ubicación.');
+    }, { enableHighAccuracy:false, timeout:10000, maximumAge:300000 });
   }
 
   function actualizarFiltro(){
@@ -919,6 +1033,10 @@
   }
 
   function coordenadasVivienda(item){
+    if (item.latitud != null && item.latitud !== '' && item.longitud != null && item.longitud !== '' &&
+        Number.isFinite(Number(item.latitud)) && Number.isFinite(Number(item.longitud))){
+      return [Number(item.latitud), Number(item.longitud)];
+    }
     var ciudad = normalizarUbicacion(item.ciudad);
     var barrio = normalizarUbicacion(item.barrio);
     var ubicaciones = {
@@ -1205,7 +1323,7 @@
     $('#btnPerfil').textContent = usuarioActual.avatar;
     $('#matchYo').textContent = usuarioActual.avatar;
 
-    cargarCiudadesFiltro();
+    prepararFiltros();
     pila = aplicarFiltros(opcionesDisponibles());
 
     // Limpiar cartas antiguas del DOM
@@ -1224,6 +1342,7 @@
      ========================================================= */
   function crearCarta(item){
     var esResi = item.tipo === 'Residencia';
+    var habitaciones = numeroHabitaciones(item);
     var el = document.createElement('article');
     el.className = 'carta';
     el.setAttribute('data-id', item.id);
@@ -1243,7 +1362,7 @@
           '<h3>'+esc(item.titulo)+'</h3>' +
           '<div class="precio">'+esc(precioTexto(item))+'</div>' +
         '</div>' +
-        '<p class="ubicacion">📍 '+esc(item.barrio)+', '+esc(item.ciudad)+'</p>' +
+        '<p class="ubicacion">📍 '+esc(item.barrio)+', '+esc(item.ciudad)+(habitaciones ? ' · '+habitaciones+' hab.' : '')+'</p>' +
         '<p class="desc">'+esc(item.desc)+'</p>' +
         '<div class="tags">'+tagsHtml+'</div>' +
         '<p class="extra">'+esc(item.extra)+'</p>' +
@@ -1303,11 +1422,10 @@
       vacio.classList.add('visible');
       $('#acciones').style.display = 'none';
       var quedanOpciones = opcionesDisponibles().length > 0;
-      var hayFiltrosActivos = !!(filtrosAplicados.ciudad || filtrosAplicados.tipo || filtrosAplicados.precioMaximo);
-      var sinResultadosPorFiltro = quedanOpciones && hayFiltrosActivos;
+      var sinResultadosPorFiltro = quedanOpciones && hayFiltrosActivos();
       vacio.querySelector('h3').textContent = sinResultadosPorFiltro ? 'No hay viviendas con estos filtros' : '¡No hay más opciones!';
       vacio.querySelector('p').textContent = sinResultadosPorFiltro
-        ? 'Prueba a cambiar la ciudad, el tipo o el precio máximo.'
+        ? 'Prueba a ampliar la zona o la distancia, subir el precio o cambiar el tipo y las habitaciones mínimas.'
         : 'Vuelve más tarde para descubrir nuevas viviendas.';
       $('#btnReiniciar').textContent = sinResultadosPorFiltro ? 'Quitar filtros' : 'Volver a empezar';
     } else {
@@ -1719,16 +1837,27 @@
       if (e.key === 'Escape' && $('#modalFiltros').classList.contains('visible')) cerrarModalFiltros();
     });
     $('#btnAplicarFiltros').addEventListener('click', function(){
+      var distanciaMaxima = $('#filtroDistancia').value;
+      if (distanciaMaxima && !ubicacionUsuario){
+        toast('Pulsa «Cerca de mí» para filtrar por distancia.');
+        return;
+      }
+      var valorPrecio = $('#filtroPrecio').value;
       filtrosAplicados = {
-        ciudad:$('#filtroCiudad').value,
+        zona:$('#filtroZona').value.trim(),
         tipo:$('#filtroTipo').value,
-        precioMaximo:$('#filtroPrecio').value
+        precioMaximo:Number(valorPrecio) < Number($('#filtroPrecio').max) ? valorPrecio : '',
+        distanciaMaxima:distanciaMaxima,
+        habitacionesMinimas:$('#filtroHabitaciones').value,
+        coordenadasOrigen:distanciaMaxima ? ubicacionUsuario : null
       };
       actualizarResumenFiltros();
       cerrarModalFiltros();
       actualizarFiltro();
     });
     $('#btnLimpiarFiltros').addEventListener('click', limpiarFiltros);
+    $('#btnCercaDeMi').addEventListener('click', seleccionarCercaDeMi);
+    $('#filtroPrecio').addEventListener('input', actualizarEtiquetaPrecio);
     actualizarResumenFiltros();
     $('#pila').addEventListener('click', function(e){
       var button = e.target.closest('[data-accion-lista]');
@@ -1758,7 +1887,7 @@
 
     // Reiniciar pila
     $('#btnReiniciar').addEventListener('click', function(){
-      if (opcionesDisponibles().length && (filtrosAplicados.ciudad || filtrosAplicados.tipo || filtrosAplicados.precioMaximo)){
+      if (opcionesDisponibles().length && hayFiltrosActivos()){
         limpiarFiltros();
         return;
       }
