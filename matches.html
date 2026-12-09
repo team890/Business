@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#EB344E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Vesta</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
@@ -116,6 +117,51 @@
   }
   .modos-descubrir button[aria-pressed="true"] { border-color: #EB344E; background: #FFD6E7; color: #3A1220; }
   .pista { text-align: center; font-size: 12px; font-weight: 600; color: #7A4A54; padding: 0 18px 8px; }
+  .barra-filtros { display: flex; align-items: center; gap: 9px; padding: 2px 18px 7px; flex: 0 0 auto; }
+  .boton-filtros {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 36px;
+    padding: 0 12px; border: 1px solid #E8CAD2; border-radius: 9px;
+    background: #fff; color: #3A1220; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .boton-filtros:focus-visible, .cerrar-filtros:focus-visible { outline: 2px solid #EB344E; outline-offset: 2px; }
+  .contador-filtros {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+    background: #FFF0F4; color: #B0173A; font-size: 10px; font-weight: 900;
+  }
+  .estado-filtros { color: #7A4A54; font-size: 11px; }
+  #modalFiltros {
+    position: fixed; inset: 0; z-index: 800; display: none; align-items: flex-end;
+    justify-content: center; padding: 12px; background: rgba(30,18,24,.5);
+  }
+  #modalFiltros.visible { display: flex; }
+  .panel-filtros {
+    width: 100%; max-width: 460px; max-height: min(82dvh, 620px); overflow-y: auto;
+    padding: 20px; border-radius: 18px; background: #fff;
+    box-shadow: 0 18px 50px rgba(30,20,30,.25);
+  }
+  .cabecera-filtros { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+  .cabecera-filtros h2 { font-size: 19px; }
+  .cerrar-filtros {
+    width: 36px; height: 36px; border: 0; border-radius: 50%;
+    background: #FFF6F9; color: #3A1220; font-size: 21px; cursor: pointer;
+  }
+  .panel-filtros > p { margin-bottom: 18px; color: #7A4A54; font-size: 12px; }
+  .campos-filtros { display: grid; gap: 14px; }
+  .campo-filtro { display: flex; flex-direction: column; gap: 6px; }
+  .campo-filtro > span { color: #7A4A54; font-size: 10px; font-weight: 800; text-transform: uppercase; }
+  .campo-filtro select, .campo-filtro input {
+    width: 100%; height: 44px; padding: 0 12px; border: 1px solid #E8CAD2;
+    border-radius: 9px; background: #fff; color: #3A1220; font-size: 14px;
+  }
+  .campo-filtro select:focus, .campo-filtro input:focus { outline: 2px solid rgba(235,52,78,.2); border-color: #EB344E; }
+  .acciones-filtros { display: flex; gap: 9px; margin-top: 20px; }
+  .acciones-filtros button {
+    flex: 1; min-height: 44px; border-radius: 10px; font-size: 13px;
+    font-weight: 800; cursor: pointer;
+  }
+  #btnLimpiarFiltros { border: 1px solid #E8CAD2; background: #fff; color: #3A1220; }
+  #btnAplicarFiltros { border: 0; background: linear-gradient(90deg, #EB344E, #F792AA); color: #fff; }
 
   #pila { position: relative; flex: 1; min-height: 0; margin: 0 0 6px; }
 
@@ -265,6 +311,36 @@
   .vacio-chats { text-align: center; padding: 40px 20px; color: #7A4A54; }
   .vacio-chats .em { font-size: 46px; margin-bottom: 10px; }
   .vacio-chats p { font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+  /* Mapa */
+  #vista-mapa { overflow-y: auto; padding: 4px 16px 18px; gap: 10px; }
+  #vista-mapa h2 { font-size: 16px; }
+  #vista-mapa > p { margin-top: -6px; color: #7A4A54; font-size: 12px; line-height: 1.45; }
+  #mapaViviendas {
+    width: 100%; height: min(43vh, 390px); min-height: 230px;
+    border: 1px solid #F4D9E2; border-radius: 14px; background: #f5eee8;
+    z-index: 0;
+  }
+  #estadoMapa { color: #7A4A54; font-size: 11px; line-height: 1.4; }
+  #resultadosMapa { display: flex; flex-direction: column; gap: 7px; }
+  .resultado-mapa {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px;
+    border: 1px solid #F4D9E2; border-radius: 10px; background: #fff;
+    color: #3A1220; text-align: left; cursor: pointer;
+  }
+  .resultado-mapa .em { font-size: 21px; }
+  .resultado-mapa span { min-width: 0; font-size: 11px; line-height: 1.4; }
+  .resultado-mapa strong { display: block; font-size: 12px; }
+  .mapa-pin {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border: 3px solid #fff; border-radius: 50%;
+    background: #EB344E; color: #fff; font-size: 17px;
+    box-shadow: 0 3px 10px rgba(58,18,32,.35);
+  }
+  .leaflet-popup-content-wrapper { border-radius: 11px; }
+  .leaflet-popup-content { color: #3A1220; font-family: inherit; font-size: 12px; line-height: 1.45; }
+  .leaflet-popup-content strong { display: block; margin-bottom: 3px; }
+  @media (min-width: 521px) { #modalFiltros { align-items: center; } }
 
   /* Tabbar */
   #tabbar {
@@ -475,6 +551,10 @@
         <button id="btnModoUna" type="button" aria-pressed="true">Una a una</button>
         <button id="btnModoTodas" type="button" aria-pressed="false">Lista</button>
       </div>
+      <div class="barra-filtros">
+        <button class="boton-filtros" type="button" data-abrir-filtros aria-controls="modalFiltros" aria-expanded="false">☷ Filtros <span class="contador-filtros" data-contador-filtros>0</span></button>
+        <span class="estado-filtros" id="estadoFiltros">Sin filtros activos</span>
+      </div>
       <div class="pista" id="pista"></div>
       <div id="pila">
         <div id="vacio">
@@ -494,6 +574,15 @@
     <section id="vista-chats" class="vista">
       <h2>Tus matches y chats</h2>
       <div id="listaChats"></div>
+    </section>
+
+    <section id="vista-mapa" class="vista">
+      <h2>Viviendas en el mapa</h2>
+      <p>Ubicaciones aproximadas por barrio. Los filtros de Descubrir también se aplican aquí.</p>
+      <button class="boton-filtros" type="button" data-abrir-filtros aria-controls="modalFiltros" aria-expanded="false">☷ Filtros <span class="contador-filtros" data-contador-filtros>0</span></button>
+      <div id="mapaViviendas" role="application" aria-label="Mapa de viviendas disponibles"></div>
+      <p id="estadoMapa" role="status"></p>
+      <div id="resultadosMapa" aria-label="Viviendas en el mapa"></div>
     </section>
 
     <section id="vista-convivencia" class="vista">
@@ -544,8 +633,28 @@
   <nav id="tabbar">
     <button type="button" data-vista="descubrir" class="activa"><i class="ic">📍</i>Descubrir</button>
     <button type="button" data-vista="chats"><i class="ic">💬</i>Chats<span class="punto" id="puntoNoLeidos" style="display:none">0</span></button>
+    <button type="button" data-vista="mapa"><i class="ic">🗺️</i>Mapa</button>
     <button type="button" data-vista="convivencia" id="tabConvivencia" style="display:none"><i class="ic">🏠</i>Hogar</button>
   </nav>
+</div>
+
+<div id="modalFiltros" aria-hidden="true">
+  <section class="panel-filtros" role="dialog" aria-modal="true" aria-labelledby="tituloFiltros">
+    <div class="cabecera-filtros">
+      <h2 id="tituloFiltros">Filtrar viviendas</h2>
+      <button class="cerrar-filtros" id="btnCerrarFiltros" type="button" aria-label="Cerrar filtros">×</button>
+    </div>
+    <p>Elige tus preferencias para acotar los resultados.</p>
+    <div class="campos-filtros">
+      <label class="campo-filtro"><span>Ciudad</span><select id="filtroCiudad"><option value="">Todas las ciudades</option></select></label>
+      <label class="campo-filtro"><span>Tipo de vivienda</span><select id="filtroTipo"><option value="">Todos los tipos</option><option>Habitación</option><option>Piso completo</option><option>Residencia</option></select></label>
+      <label class="campo-filtro"><span>Precio máximo al mes (€)</span><input id="filtroPrecio" type="number" min="0" step="50" placeholder="Sin límite" inputmode="numeric"></label>
+    </div>
+    <div class="acciones-filtros">
+      <button id="btnLimpiarFiltros" type="button">Limpiar</button>
+      <button id="btnAplicarFiltros" type="button">Aplicar filtros</button>
+    </div>
+  </section>
 </div>
 
 <!-- ============================================================
@@ -589,6 +698,7 @@
 
 <div id="toast"></div>
 
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
   "use strict";
@@ -690,6 +800,12 @@
   var pila = [];               // cartas pendientes
   var cartasDOM = {};          // id -> nodo
   var animando = false;
+  var filtrosPendientes = false;
+  var filtrosAplicados = { ciudad:'', tipo:'', precioMaximo:'' };
+  var vistosEnSesion = {};
+  var mapa = null;
+  var marcadoresMapa = {};
+  var disparadorFiltrosActivo = null;
   var avatarSeleccionado = '🦊';
   var chatActualId = null;
   var matchPendiente = null;
@@ -719,6 +835,159 @@
   }
   function precioTexto(item){
     return Number(item.precio).toLocaleString('es-ES')+'€'+(item.operacion === 'Venta' ? '' : '/mes');
+  }
+
+  function opcionesDisponibles(){
+    var noDisponibles = {};
+    matches.forEach(function(match){ noDisponibles[match.id] = true; });
+    rechazados.forEach(function(id){ noDisponibles[id] = true; });
+    Object.keys(vistosEnSesion).forEach(function(id){ noDisponibles[id] = true; });
+    return publicados.concat(EJEMPLOS).filter(function(item){ return !noDisponibles[item.id]; });
+  }
+
+  function aplicarFiltros(items){
+    var ciudad = filtrosAplicados.ciudad.toLocaleLowerCase();
+    var tipo = filtrosAplicados.tipo;
+    var precioMaximo = filtrosAplicados.precioMaximo === '' ? null : Number(filtrosAplicados.precioMaximo);
+    return items.filter(function(item){
+      var coincideCiudad = !ciudad || String(item.ciudad || '').toLocaleLowerCase() === ciudad;
+      var coincideTipo = !tipo || item.tipo === tipo || (tipo === 'Piso completo' && item.tipo === 'Piso');
+      var coincidePrecio = precioMaximo === null || (Number.isFinite(precioMaximo) && Number(item.precio) <= precioMaximo);
+      return coincideCiudad && coincideTipo && coincidePrecio;
+    });
+  }
+
+  function sincronizarFormularioFiltros(){
+    $('#filtroCiudad').value = filtrosAplicados.ciudad;
+    $('#filtroTipo').value = filtrosAplicados.tipo;
+    $('#filtroPrecio').value = filtrosAplicados.precioMaximo;
+  }
+
+  function actualizarResumenFiltros(){
+    var cantidad = Number(!!filtrosAplicados.ciudad) + Number(!!filtrosAplicados.tipo) + Number(filtrosAplicados.precioMaximo !== '');
+    document.querySelectorAll('[data-contador-filtros]').forEach(function(contador){ contador.textContent = cantidad; });
+    $('#estadoFiltros').textContent = cantidad ? cantidad+' '+(cantidad === 1 ? 'filtro activo' : 'filtros activos') : 'Sin filtros activos';
+  }
+
+  function abrirModalFiltros(disparador){
+    disparadorFiltrosActivo = disparador;
+    sincronizarFormularioFiltros();
+    $('#modalFiltros').classList.add('visible');
+    $('#modalFiltros').setAttribute('aria-hidden', 'false');
+    document.querySelectorAll('[data-abrir-filtros]').forEach(function(boton){ boton.setAttribute('aria-expanded', 'true'); });
+    $('#filtroCiudad').focus();
+  }
+
+  function cerrarModalFiltros(){
+    $('#modalFiltros').classList.remove('visible');
+    $('#modalFiltros').setAttribute('aria-hidden', 'true');
+    document.querySelectorAll('[data-abrir-filtros]').forEach(function(boton){ boton.setAttribute('aria-expanded', 'false'); });
+    if (disparadorFiltrosActivo) disparadorFiltrosActivo.focus();
+    disparadorFiltrosActivo = null;
+  }
+
+  function limpiarFiltros(){
+    filtrosAplicados = { ciudad:'', tipo:'', precioMaximo:'' };
+    sincronizarFormularioFiltros();
+    actualizarResumenFiltros();
+    actualizarFiltro();
+  }
+
+  function cargarCiudadesFiltro(){
+    var ciudades = {};
+    publicados.concat(EJEMPLOS).forEach(function(item){
+      if (item.ciudad) ciudades[item.ciudad] = true;
+    });
+    var selector = $('#filtroCiudad');
+    Object.keys(ciudades).sort(function(a,b){ return a.localeCompare(b, 'es'); }).forEach(function(ciudad){
+      var opcion = document.createElement('option');
+      opcion.value = ciudad;
+      opcion.textContent = ciudad;
+      selector.appendChild(opcion);
+    });
+  }
+
+  function actualizarFiltro(){
+    if (animando){ filtrosPendientes = true; return; }
+    pila = aplicarFiltros(opcionesDisponibles());
+    pintarPila();
+    if (mapa) pintarMapa();
+  }
+
+  function normalizarUbicacion(texto){
+    return String(texto || '').toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+  }
+
+  function coordenadasVivienda(item){
+    var ciudad = normalizarUbicacion(item.ciudad);
+    var barrio = normalizarUbicacion(item.barrio);
+    var ubicaciones = {
+      'madrid|lavapies':[40.4085,-3.7005],
+      'madrid|malasana':[40.4255,-3.7036],
+      'madrid|moncloa':[40.4355,-3.7195],
+      'barcelona|barceloneta':[41.3807,2.1892],
+      'barcelona|gracia':[41.4037,2.1568],
+      'valencia|ruzafa':[39.4627,-0.3731],
+      'valencia|benimaclet':[39.4841,-0.3651],
+      'sevilla|triana':[37.3831,-6.0051],
+      'bilbao|abando':[43.261,-2.9306]
+    };
+    var centros = {
+      madrid:[40.4168,-3.7038],
+      barcelona:[41.3874,2.1686],
+      valencia:[39.4699,-0.3763],
+      sevilla:[37.3891,-5.9845],
+      bilbao:[43.263,-2.935]
+    };
+    return ubicaciones[ciudad+'|'+barrio] || centros[ciudad] || null;
+  }
+
+  function iniciarMapa(){
+    if (mapa) return true;
+    if (typeof L === 'undefined'){
+      $('#estadoMapa').textContent = 'No se pudo cargar el mapa. Comprueba tu conexión e inténtalo de nuevo.';
+      return false;
+    }
+    mapa = L.map('mapaViviendas', { scrollWheelZoom:false }).setView([40.2,-3.7], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(mapa);
+    return true;
+  }
+
+  function pintarMapa(){
+    if (!iniciarMapa()) return;
+    Object.keys(marcadoresMapa).forEach(function(id){ mapa.removeLayer(marcadoresMapa[id]); });
+    marcadoresMapa = {};
+    var items = aplicarFiltros(opcionesDisponibles());
+    var localizados = [];
+    var sinUbicacion = 0;
+    var resultados = $('#resultadosMapa');
+    resultados.innerHTML = '';
+    items.forEach(function(item){
+      var coords = coordenadasVivienda(item);
+      var fila = document.createElement('button');
+      fila.type = 'button';
+      fila.className = 'resultado-mapa';
+      fila.setAttribute('data-mapa-id', item.id);
+      fila.innerHTML = '<span class="em">'+esc(item.emoji || '🏠')+'</span><span><strong>'+esc(item.titulo)+'</strong>'+esc(item.barrio || item.ciudad)+' · '+esc(precioTexto(item))+(coords ? '' : ' · Ubicación no disponible')+'</span>';
+      resultados.appendChild(fila);
+      if (!coords){ sinUbicacion++; return; }
+      var marcador = L.marker(coords, {
+        icon:L.divIcon({ className:'', html:'<span class="mapa-pin">'+esc(item.emoji || '🏠')+'</span>', iconSize:[34,34], iconAnchor:[17,17] })
+      }).addTo(mapa);
+      marcador.bindPopup('<strong>'+esc(item.titulo)+'</strong>'+esc(item.barrio || item.ciudad)+' · '+esc(item.ciudad)+'<br>'+esc(precioTexto(item)));
+      marcadoresMapa[item.id] = marcador;
+      localizados.push(coords);
+    });
+    if (localizados.length > 1) mapa.fitBounds(localizados, { padding:[24,24], maxZoom:13 });
+    else if (localizados.length === 1) mapa.setView(localizados[0], 13);
+    else mapa.setView([40.2,-3.7], 5);
+    $('#estadoMapa').textContent = items.length
+      ? localizados.length+' de '+items.length+' viviendas ubicadas de forma aproximada'+(sinUbicacion ? ' · '+sinUbicacion+' sin coordenadas disponibles' : '')
+      : 'No hay viviendas que coincidan con los filtros actuales.';
+    setTimeout(function(){ mapa.invalidateSize(); }, 0);
   }
 
   function guardarHogares(){ guardar('pm_households', hogares); }
@@ -936,14 +1205,8 @@
     $('#btnPerfil').textContent = usuarioActual.avatar;
     $('#matchYo').textContent = usuarioActual.avatar;
 
-    // Construir pila: publicados + ejemplos, sin los ya matcheados
-    var yaMatcheados = {};
-    matches.forEach(function(m){ yaMatcheados[m.id] = true; });
-
-    rechazados.forEach(function(id){ yaMatcheados[id] = true; });
-    pila = publicados.concat(EJEMPLOS).filter(function(it){
-      return !yaMatcheados[it.id];
-    });
+    cargarCiudadesFiltro();
+    pila = aplicarFiltros(opcionesDisponibles());
 
     // Limpiar cartas antiguas del DOM
     var viejas = document.querySelectorAll('#pila .carta');
@@ -1039,6 +1302,14 @@
     if (pila.length === 0){
       vacio.classList.add('visible');
       $('#acciones').style.display = 'none';
+      var quedanOpciones = opcionesDisponibles().length > 0;
+      var hayFiltrosActivos = !!(filtrosAplicados.ciudad || filtrosAplicados.tipo || filtrosAplicados.precioMaximo);
+      var sinResultadosPorFiltro = quedanOpciones && hayFiltrosActivos;
+      vacio.querySelector('h3').textContent = sinResultadosPorFiltro ? 'No hay viviendas con estos filtros' : '¡No hay más opciones!';
+      vacio.querySelector('p').textContent = sinResultadosPorFiltro
+        ? 'Prueba a cambiar la ciudad, el tipo o el precio máximo.'
+        : 'Vuelve más tarde para descubrir nuevas viviendas.';
+      $('#btnReiniciar').textContent = sinResultadosPorFiltro ? 'Quitar filtros' : 'Volver a empezar';
     } else {
       vacio.classList.remove('visible');
       $('#acciones').style.display = $('#vista-descubrir').classList.contains('modo-lista') ? 'none' : 'flex';
@@ -1154,9 +1425,14 @@
 
       var idx = pila.indexOf(item);
       if (idx > -1) pila.splice(idx, 1);
+      vistosEnSesion[item.id] = true;
       pintarPila();
 
       animando = false;
+      if (filtrosPendientes){
+        filtrosPendientes = false;
+        actualizarFiltro();
+      }
 
       if (hayMatch){
         crearMatch(item);
@@ -1420,6 +1696,7 @@
     for (var j=0;j<vistas.length;j++) vistas[j].classList.toggle('activa', vistas[j].id === 'vista-' + nombre);
 
     if (nombre === 'chats') pintarChats();
+    if (nombre === 'mapa') pintarMapa();
     if (nombre === 'convivencia') pintarConvivencia();
   }
 
@@ -1431,6 +1708,28 @@
 
     $('#btnModoUna').addEventListener('click', function(){ cambiarModoDescubrir(false); });
     $('#btnModoTodas').addEventListener('click', function(){ cambiarModoDescubrir(true); });
+    document.querySelectorAll('[data-abrir-filtros]').forEach(function(boton){
+      boton.addEventListener('click', function(){ abrirModalFiltros(this); });
+    });
+    $('#btnCerrarFiltros').addEventListener('click', cerrarModalFiltros);
+    $('#modalFiltros').addEventListener('click', function(e){
+      if (e.target === this) cerrarModalFiltros();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && $('#modalFiltros').classList.contains('visible')) cerrarModalFiltros();
+    });
+    $('#btnAplicarFiltros').addEventListener('click', function(){
+      filtrosAplicados = {
+        ciudad:$('#filtroCiudad').value,
+        tipo:$('#filtroTipo').value,
+        precioMaximo:$('#filtroPrecio').value
+      };
+      actualizarResumenFiltros();
+      cerrarModalFiltros();
+      actualizarFiltro();
+    });
+    $('#btnLimpiarFiltros').addEventListener('click', limpiarFiltros);
+    actualizarResumenFiltros();
     $('#pila').addEventListener('click', function(e){
       var button = e.target.closest('[data-accion-lista]');
       if (!button || !$('#vista-descubrir').classList.contains('modo-lista') || animando) return;
@@ -1459,14 +1758,16 @@
 
     // Reiniciar pila
     $('#btnReiniciar').addEventListener('click', function(){
+      if (opcionesDisponibles().length && (filtrosAplicados.ciudad || filtrosAplicados.tipo || filtrosAplicados.precioMaximo)){
+        limpiarFiltros();
+        return;
+      }
       // Quitar del DOM
       var viejas = document.querySelectorAll('#pila .carta');
       for (var i=0;i<viejas.length;i++) viejas[i].remove();
       cartasDOM = {};
-      var noDisponibles = {};
-      matches.forEach(function(match){ noDisponibles[match.id] = true; });
-      rechazados.forEach(function(id){ noDisponibles[id] = true; });
-      pila = publicados.concat(EJEMPLOS).filter(function(item){ return !noDisponibles[item.id]; });
+      vistosEnSesion = {};
+      pila = aplicarFiltros(opcionesDisponibles());
       pintarPila();
     });
 
@@ -1498,6 +1799,13 @@
       if (!item) return;
       var id = item.getAttribute('data-id');
       if (id) abrirChat(id);
+    });
+    $('#resultadosMapa').addEventListener('click', function(e){
+      var fila = e.target.closest('[data-mapa-id]');
+      var marcador = fila && marcadoresMapa[fila.getAttribute('data-mapa-id')];
+      if (!marcador) return;
+      mapa.setView(marcador.getLatLng(), 14);
+      marcador.openPopup();
     });
 
     $('#hogarSeleccionado').addEventListener('change', function(){
